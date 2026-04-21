@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة JavaScript المتقدم | ITI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #02569b;
+            --primary-teal: #13b9fd;
+            --primary-dark: #042b59;
+            --primary-light: #e6f7ff;
+            --text-primary: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --bg-light: #1a202c;
+            --bg-card: #2d3748;
+            --border-color: #4a5568;
+            --success: #38a169;
+            --warning: #dd6b20;
+            --danger: #e53e3e;
+            --progress-color: var(--primary-teal);
+            --slider-bg: #2d3748;
+        }
+
+        .light-mode {
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --bg-light: #f7fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --slider-bg: #edf2f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Tajawal", sans-serif;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+            direction: rtl;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #slides-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            padding: 30px 20px;
+            overflow-y: auto;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-light);
+            z-index: 1;
+            transition: all 0.5s ease-in-out;
+            opacity: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-teal) var(--bg-light);
+        }
+
+        .slide.active {
+            z-index: 2;
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-teal));
+            color: white;
+            padding: 30px 20px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-right: 4px solid var(--primary-teal);
+        }
+
+        .card-title {
+            color: var(--primary-teal);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-right: 15px;
+        }
+
+        .card-title::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -8px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-teal);
+            border-radius: 3px;
+        }
+
+        /* Layout Visualization */
+        .layout-visual {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .layout-box {
+            border: 2px dashed var(--primary-teal);
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+            min-height: 150px;
+            min-width: 200px;
+            flex: 1;
+        }
+
+        .layout-box-title {
+            position: absolute;
+            top: -12px;
+            right: 10px;
+            background: var(--primary-dark);
+            padding: 0 10px;
+            color: var(--primary-teal);
+            font-weight: bold;
+        }
+
+        .flex-container {
+            display: flex;
+            border: 2px solid var(--primary-teal);
+            padding: 10px;
+            border-radius: 8px;
+            min-height: 150px;
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .flex-item {
+            background: rgba(19, 185, 253, 0.3);
+            border: 1px solid var(--primary-teal);
+            padding: 15px;
+            margin: 5px;
+            border-radius: 4px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .position-demo {
+            position: relative;
+            height: 300px;
+            border: 2px solid var(--primary-teal);
+            border-radius: 8px;
+            margin: 20px 0;
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .position-box {
+            width: 80px;
+            height: 80px;
+            background: rgba(19, 185, 253, 0.5);
+            border: 1px solid var(--primary-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .axis-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .axis-line {
+            width: 300px;
+            height: 4px;
+            background: var(--primary-teal);
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .axis-label {
+            position: absolute;
+            background: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .axis-arrow {
+            position: absolute;
+            font-size: 24px;
+            color: var(--primary-teal);
+        }
+
+        /* Animation Demo */
+        .animation-demo {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-teal);
+            border-radius: 8px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .code-block {
+            background-color: var(--primary-dark);
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: "Courier New", monospace;
+            overflow-x: auto;
+            margin: 20px 0;
+            direction: ltr;
+            text-align: left;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-keyword {
+            color: #f687b3;
+        }
+
+        .code-type {
+            color: #68d391;
+        }
+
+        .code-string {
+            color: #f6ad55;
+        }
+
+        .code-comment {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: right;
+            border: 1px solid var(--border-color);
+        }
+
+        .comparison-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 500;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: rgba(2, 86, 155, 0.1);
+        }
+
+        .comparison-table tr:hover {
+            background-color: rgba(19, 185, 253, 0.1);
+        }
+
+        /* Notes & Tips */
+        .note {
+            background-color: rgba(49, 130, 206, 0.1);
+            border-right: 4px solid #3182ce;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .note-title {
+            color: #3182ce;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tip {
+            background-color: rgba(229, 62, 62, 0.1);
+            border-right: 4px solid var(--danger);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .tip-title {
+            color: var(--danger);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .example-box {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 3px solid var(--primary-teal);
+        }
+
+        .property-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .property-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .property-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Slide Navigation */
+        .slide-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-teal);
+            transform: translateY(-3px);
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0px;
+            left: 20px;
+            right: 20px;
+            height: 6px;
+            background-color: var(--slider-bg);
+            border-radius: 3px;
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--progress-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            z-index: 100;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes slideAnimation {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(100px); }
+            100% { transform: translateX(0); }
+        }
+
+        .animated-box {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-teal);
+            border-radius: 8px;
+            animation: slideAnimation 3s infinite;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Custom Styles */
+        .lecture-img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+            border: 2px solid var(--primary-teal);
+        }
+        
+        .interactive-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-teal));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+        
+        .interactive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .visual-container {
+            position: relative;
+            height: 300px;
+            border: 2px solid var(--primary-teal);
+            border-radius: 8px;
+            margin: 20px 0;
+            background: rgba(30, 41, 59, 0.5);
+            overflow: hidden;
+        }
+        
+        .visual-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(19, 185, 253, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .runtime-visual {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .runtime-part {
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid var(--primary-teal);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .runtime-part h4 {
+            color: var(--primary-teal);
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .lecture-title {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 20px;
+            }
+            .slide-nav {
+                bottom: 10px;
+            }
+            .nav-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            .runtime-visual {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .api-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .api-step {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--primary-teal);
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .api-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .api-step-icon {
+            font-size: 2rem;
+            color: var(--primary-teal);
+            margin-bottom: 10px;
+        }
+        
+        .json-example {
+            background: var(--primary-dark);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .json-key {
+            color: #f687b3;
+        }
+        
+        .json-string {
+            color: #f6ad55;
+        }
+        
+        .json-value {
+            color: #68d391;
+        }
+        
+        .example-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        @media (min-width: 768px) {
+            .example-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .example-box {
+            background: rgba(30, 41, 59, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-teal);
+        }
+        
+        .result-box {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 150px;
+            margin-top: 15px;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+        
+        .user-card {
+            background: rgba(19, 185, 253, 0.1);
+            border: 1px solid var(--primary-teal);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#e6f7ff',
+                            100: '#bae7ff',
+                            200: '#91d5ff',
+                            300: '#69c0ff',
+                            400: '#40a9ff',
+                            500: '#1890ff',
+                            600: '#096dd9',
+                            700: '#0050b3',
+                            800: '#003a8c',
+                            900: '#002766',
+                        },
+                        'primary-blue': '#02569b',
+                        'primary-teal': '#13b9fd',
+                        'primary-dark': '#042b59',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-gray-100">
+    <button class="theme-toggle" id="theme-toggle">🌙</button>
+    <div class="slide-counter" id="slide-counter">1 / 13</div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div id="slides-container" class="relative w-full h-screen overflow-hidden">
+        <!-- Slide 1: المقدمة -->
+        <div class="slide active">
+            <header class="bg-gradient-to-br from-primary-blue to-primary-teal text-white py-16 px-4 rounded-b-3xl shadow-xl">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4 animate">دورة JavaScript المتقدم</h1>
+                    <p class="text-xl opacity-90 mb-8 animate delay-1">مفاهيم متقدمة في JavaScript لبناء تطبيقات ويب حديثة</p>
+
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 mt-10 animate delay-2">
+                        <img src="https://i.ibb.co/Fbpfy9Y5/ITI2.jpg" alt="المحاضر مصطفى حسين"
+                            class="w-24 h-24 rounded-full border-4 border-white shadow-lg">
+                        <div>
+                            <p class="text-2xl font-bold">مصطفى حسين</p>
+                            <p class="mb-3">مطور ومحاضر ويب</p>
+                            <div class="flex gap-3 justify-center">
+                                <a href="#"
+                                    class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-full flex items-center gap-2 transition-all">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="#"
+                                    class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full flex items-center gap-2 transition-all">
+                                    <i class="fab fa-linkedin"></i> LinkedIn
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <section class="bg-bg-card rounded-2xl p-8 shadow-xl mb-10">
+                    <h2 class="text-3xl font-bold text-primary-teal mb-6 flex items-center gap-3">
+                        <i class="fas fa-list"></i> محتوى الدورة
+                    </h2>
+                    <ul class="feature-list space-y-4 text-lg leading-relaxed">
+                        <li class="pl-2">البرمجة غير المتزامنة (Asynchronous Programming)</li>
+                        <li class="pl-2">Callback Functions و Callback Hell</li>
+                        <li class="pl-2">Promises و async/await</li>
+                        <li class="pl-2">كيف يعمل JavaScript خلف الكواليس</li>
+                        <li class="pl-2">الموديولات (Modules) في JavaScript</li>
+                        <li class="pl-2">مشروع تطبيقي شامل</li>
+                    </ul>
+                </section>
+
+                <div class="bg-blue-900/20 border-r-4 border-blue-500 rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-blue-400 flex items-center gap-2 mb-3">
+                        <i class="fas fa-lightbulb"></i> نصيحة البداية
+                    </h3>
+                    <p>فهم JavaScript المتقدم هو أساس تطوير التطبيقات الحديثة. هذه الدورة ستعزز مهاراتك في JavaScript وتفتح لك آفاقًا جديدة في تطوير الويب!</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- Slide 2: المحتوى التعليمي -->
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-book-open"></i> المحتوى التعليمي للدورة
+                    </h2>
+
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="card">
+                            <h3 class="text-xl font-bold text-primary-teal mb-4">🔄 البرمجة غير المتزامنة + الموديولات</h3>
+                            <ul class="property-list">
+                                <li>الفرق بين البرمجة المتزامنة والغير متزامنة</li>
+                                <li>Callback Functions و مشكلة Callback Hell</li>
+                                <li>Promises: .then(), .catch(), .finally()</li>
+                                <li>async/await مع try/catch</li>
+                                <li>كيف يعمل JavaScript خلف الكواليس</li>
+                                <li>JavaScript Runtime: V8, Callstack, Event Loop, Heap</li>
+                                <li>الموديولات (Modules) في JavaScript</li>
+                                <li>تصدير واستيراد الموديولات</li>
+                                <li>مشروع تطبيقي شامل</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-primary-dark to-primary-blue rounded-xl p-6 mt-6">
+                        <h3 class="text-xl font-semibold mb-4 text-primary-teal flex items-center gap-2">
+                            <i class="fas fa-video"></i> موارد تعليمية إضافية
+                        </h3>
+                        <ul class="list-disc pr-6 space-y-2 text-base">
+                            <li>
+                                <a href="https://developer.mozilla.org/ar/docs/Web/API/Window" target="_blank" class="text-blue-300 hover:underline">
+                                وثائق MDN عن Window API
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://javascript.info/async" target="_blank" class="text-blue-300 hover:underline">
+                                البرمجة غير المتزامنة في JavaScript
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/watch?v=8aGhZQkoFbQ" target="_blank" class="text-blue-300 hover:underline">
+                                فيديو: شرح Event Loop في JavaScript
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="note mt-6">
+                        <h3 class="note-title"><i class="fas fa-lightbulb"></i> نصائح للدراسة</h3>
+                        <p>استخدم أدوات المطور في المتصفح (F12) لتجربة الأمثلة مباشرة. كلما طبقت الكود بنفسك، كلما زاد فهمك للمفاهيم.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Slide 3: البرمجة المتزامنة وغير المتزامنة -->
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-sync-alt"></i> البرمجة المتزامنة وغير المتزامنة
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">البرمجة المتزامنة (Synchronous)</h4>
+                            <p>التنفيذ خطوة بخطوة، كل أمر ينتهي قبل بدء الذي يليه</p>
+                            <div class="code-block mt-3">
+                                console.log("أبدأ");<br>
+                                console.log("أنا في المنتصف");<br>
+                                console.log("خلصت");<br>
+                                <span class="code-comment">// الناتج: أبدأ، أنا في المنتصف، خلصت</span>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-warning">المشكلة: الأوامر التي تأخذ وقتاً توقف البرنامج بالكامل</p>
+                            </div>
+                        </div>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">البرمجة غير متزامنة (Asynchronous)</h4>
+                            <p>إمكانية تنفيذ عمليات متعددة في نفس الوقت دون الانتظار</p>
+                            <div class="code-block mt-3">
+                                console.log("ابدأ");<br><br>
+                                
+                                setTimeout(() => {<br>
+                                &nbsp;&nbsp;console.log("بعد 3 ثواني");<br>
+                                }, 3000);<br><br>
+                                
+                                console.log("خلصت");<br>
+                                <span class="code-comment">// الناتج: ابدأ، خلصت، بعد 3 ثواني</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">setTimeout و setInterval</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-2">setTimeout</h4>
+                                <p>تنفيذ كود بعد فترة زمنية محددة</p>
+                                <div class="code-block mt-3">
+                                    setTimeout(() => {<br>
+                                    &nbsp;&nbsp;console.log("تم التنفيذ بعد 2 ثانية");<br>
+                                    }, 2000);
+                                </div>
+                                <button class="interactive-btn mt-4" id="setTimeoutBtn">تجربة setTimeout</button>
+                            </div>
+                            
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-2">setInterval</h4>
+                                <p>تنفيذ كود بشكل متكرر على فترات</p>
+                                <div class="code-block mt-3">
+                                    let counter = 0;<br>
+                                    const intervalId = setInterval(() => {<br>
+                                    &nbsp;&nbsp;console.log("تنفيذ #" + (++counter));<br>
+                                    &nbsp;&nbsp;if (counter === 5) clearInterval(intervalId);<br>
+                                    }, 1000);
+                                </div>
+                                <div class="flex gap-2 mt-4">
+                                    <button class="interactive-btn" id="setIntervalBtn">بدء setInterval</button>
+                                    <button class="interactive-btn" id="clearIntervalBtn">إيقاف setInterval</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="note">
+                        <h3 class="note-title"><i class="fas fa-lightbulb"></i> الفرق الأساسي</h3>
+                        <p>البرمجة المتزامنة: مناسبة للمهام السريعة - البرمجة غير المتزامنة: ضرورية للمهام التي تستغرق وقتاً مثل جلب البيانات من الإنترنت</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    <!-- Slide 5: Callback Functions -->
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-exchange-alt"></i> Callback Functions
+                    </h2>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">ما هي الدوال الراجعة (Callbacks)؟</h3>
+                        <p>دوال تُمرر كوسيطات إلى دوال أخرى، وتُنفذ بعد انتهاء عملية معينة</p>
+                        
+                        <div class="example-box mt-4">
+                            <h4 class="font-semibold mb-2">مثال بسيط</h4>
+                            <div class="code-block">
+                                function sayHello(name) {<br>
+                                &nbsp;&nbsp;console.log("Hello " + name);<br>
+                                }<br><br>
+                                
+                                function process(callback) {<br>
+                                &nbsp;&nbsp;const name = "Mostafa";<br>
+                                &nbsp;&nbsp;callback(name);<br>
+                                }<br><br>
+                                
+                                process(sayHello); <span class="code-comment">// Hello Mostafa</span>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">لماذا نستخدم Callbacks؟</h3>
+                        <p>لإدارة العمليات المترتبة على بعضها مثل:</p>
+                        <ol class="list-decimal pr-6 mt-2">
+                            <li>تسجيل مستخدم</li>
+                            <li>جلب بياناته</li>
+                            <li>إرسال رسالة</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="example-box">
+                            <div class="code-block">
+          <pre>
+            <code>
+                                      
+            المشكلة الأصلية:
+
+            
+setTimeout(() => { console.log("1"); }, 2000);
+
+setTimeout(() => { console.log("2"); }, 1000);
+
+setTimeout(() => { console.log("3"); }, 1000);
+
+setTimeout(() => { console.log("4"); }, 1000);
+
+setTimeout(() => { console.log("5"); }, 1000);
+            </code>
+          </pre>
+            
+        
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Callback Hell</h3>
+                        <p>مشكلة تحدث عند تداخل عدة دوال راجعة داخل بعضها</p>
+                        
+                        <div class="example-box mt-4">
+                            <div class="code-block">
+                                setTimeout(() => {<br>
+                                &nbsp;&nbsp;console.log('1 second passed');<br>
+                                &nbsp;&nbsp;setTimeout(() => {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;console.log('2 seconds passed');<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;setTimeout(() => {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('3 seconds passed');<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setTimeout(() => {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('4 seconds passed');<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}, 1000);<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;}, 1000);<br>
+                                &nbsp;&nbsp;}, 1000);<br>
+                                }, 1000);
+                            </div>
+                            <img src="https://miro.medium.com/v2/resize:fit:720/format:webp/1*7b0oX7yQ3XZgq_0tC3Bw7Q.png" alt="Callback Hell" class="lecture-img mt-4">
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">الحل باستخدام Promises</h3>
+                        <div class="code-block">
+                            new Promise((resolve, reject) => {<br>
+                            &nbsp;&nbsp;setTimeout(() => { <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;console.log("1"); <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;resolve(); <br>
+                            &nbsp;&nbsp;}, 2000);<br>
+                            })<br>
+                            .then(() => { <br>
+                            &nbsp;&nbsp;return new Promise(resolve => {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;setTimeout(() => { <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log("2"); <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolve(); <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;}, 2000); <br>
+                            &nbsp;&nbsp;});<br>
+                            })<br>
+                            .then(() => setTimeout(() => { console.log("3"); }, 2000));
+                        </div>
+                    </div> -->
+                    
+                    <div class="note">
+                        <h3 class="note-title"><i class="fas fa-lightbulb"></i> أمثلة عملية</h3>
+                        <ul class="property-list">
+                            <li>جلب بيانات من السيرفر ثم التعامل معها</li>
+                            <li>تنزيل فيديوهات ثم قص الفيديو ثم تعديله ثم عرضه</li>
+                            <li>معالجة سلسلة من العمليات التي تعتمد على بعضها</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Slide 4: الوعود (Promises) في الجافا سكريبت -->
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-handshake"></i> الوعود (Promises) في الجافا سكريبت
+                    </h2>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">مقدمة عن الوعود</h3>
+                        <p>الوعود (Promises) هي كائنات تمثل إكمال عملية غير متزامنة (أو فشلها) والنتيجة النهائية لها. تم تقديم الوعود لحل مشكلة الجحيم التراجعي (Callback Hell).</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-hourglass-half"></i>
+                                </div>
+                                <h4 class="font-semibold">قيد التنفيذ (Pending)</h4>
+                                <p>الحالة الابتدائية، العملية لم تكتمل بعد</p>
+                            </div>
+                            
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h4 class="font-semibold">محقق (Fulfilled)</h4>
+                                <p>تمت العملية بنجاح</p>
+                            </div>
+                            
+                            <div class="bg-gray-800 p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <h4 class="font-semibold">مرفوض (Rejected)</h4>
+                                <p>فشلت العملية</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">إنشاء Promise</h4>
+                            <div class="code-block">
+                                const promise = new Promise((resolve, reject) => {<br>
+                                &nbsp;&nbsp;// عملية غير متزامنة<br>
+                                &nbsp;&nbsp;setTimeout(() => {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;const success = true; // تغيير هذه القيمة لمحاكاة الخطأ<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;if (success) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolve("نجحت العملية");<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;} else {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reject("فشلت العملية");<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                                &nbsp;&nbsp;}, 1000);<br>
+                                });
+                            </div>
+
+                            <div class="border rounded">
+                                <img src="./promise.png" alt="">
+                            </div>
+                        </div>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">استخدام Promise</h4>
+                            <div class="code-block">
+                                promise<br>
+                                &nbsp;&nbsp;.then((result) => {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;console.log(result); // نجحت العملية<br>
+                                &nbsp;&nbsp;})<br>
+                                &nbsp;&nbsp;.catch((error) => {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;console.log(error); // فشلت العملية<br>
+                                &nbsp;&nbsp;});
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-box mt-6">
+                        <h4 class="font-semibold mb-2">مشكلة عدم التزامن</h4>
+                        <p>المثال يتضمن طلب طلبية من موقع ما. المشكلة هي أن الموقع يستغرق وقتًا للرد، ولكن الكود المتزامن ينفذ أولًا.</p>
+                        <div class="code-block">
+                            let order = "null";<br>
+                            let user = "mostafa";<br><br>
+                            
+                            if (user == "mostafa") {<br>
+                            &nbsp;&nbsp;setTimeout(() => {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;order = "طلبك جاهز الآن";<br>
+                            &nbsp;&nbsp;}, 4000);<br>
+                            } else {<br>
+                            &nbsp;&nbsp;setTimeout(() => {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;order = "طلبك غير معرف";<br>
+                            &nbsp;&nbsp;}, 4000);<br>
+                            }<br><br>
+                            
+                            console.log(order); // دائمًا يعرض "null"
+                        </div>
+                    </div>
+                    
+                    <div class="example-box mt-6">
+                        <h4 class="font-semibold mb-2">الحل باستخدام الوعود</h4>
+                        <div class="code-block">
+                            let order = "null";<br>
+                            let user = "mostafa";<br><br>
+                            
+                            let promise = new Promise((resolve, reject) => {<br>
+                            &nbsp;&nbsp;if (user == "mostafa") {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;setTimeout(() => {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;order = "طلبك جاهز الآن";<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resolve(order);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;}, 4000);<br>
+                            &nbsp;&nbsp;} else {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;setTimeout(() => {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;order = "طلبك غير معرف";<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reject(order);<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;}, 4000);<br>
+                            &nbsp;&nbsp;}<br>
+                            });<br><br>
+                            
+                            console.log(promise); // حالة الوعد: "قيد التنفيذ"<br><br>
+                            
+                            promise.then(() => {<br>
+                            &nbsp;&nbsp;console.log(order); // "طلبك جاهز الآن" بعد 4 ثواني<br>
+                            &nbsp;&nbsp;console.log(promise); // حالة الوعد: "تم"<br>
+                            }).catch(err => {<br>
+                            &nbsp;&nbsp;console.log("خطأ:", err);<br>
+                            &nbsp;&nbsp;console.log(promise); // حالة الوعد: "مرفوض"<br>
+                            });
+                        </div>
+                    </div>
+                    
+                    <div class="tip mt-6">
+                        <h3 class="tip-title"><i class="fas fa-exclamation-circle"></i> ملاحظة هامة</h3>
+                        <p>الوعود (Promises) هي أداة قوية لتنظيم العمليات غير المتزامنة في الجافا سكريبت، مما يساعد على تجنب المشاكل الناتجة عن تنفيذ الأكواد بترتيب غير متوقع.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+         <!-- API -->
+
+       <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-cloud-download-alt"></i> API و JSON و Fetch في JavaScript
+                    </h2>
+
+                    <!-- ما هو الـ API؟ -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">ما هو الـ API؟</h3>
+                        <p>
+                            API تعني <b>واجهة برمجة التطبيقات</b> (Application Programming Interface)، وهي مجموعة من القواعد والبروتوكولات تسمح لتطبيقين بالتواصل مع بعضهما البعض.
+                        </p>
+                        <p class="mt-4">
+                            في سياق الويب، الـ API تعمل كوسيط بين العميل (المتصفح) والخادم (Server) لتبادل البيانات.
+                        </p>
+                        
+                        <div class="api-flow mt-6">
+                            <div class="api-step">
+                                <div class="api-step-icon">
+                                    <i class="fas fa-laptop"></i>
+                                </div>
+                                <h4 class="font-bold">العميل (Client)</h4>
+                                <p>يطلب البيانات</p>
+                            </div>
+                            
+                            <div class="api-step">
+                                <div class="api-step-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <h4 class="font-bold">API</h4>
+                                <p>وسيط التواصل</p>
+                            </div>
+                            
+                            <div class="api-step">
+                                <div class="api-step-icon">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <h4 class="font-bold">الخادم (Server)</h4>
+                                <p>يرسل البيانات</p>
+                            </div>
+                        </div>
+                        
+                        <div class="note mt-6">
+                            <h3 class="note-title"><i class="fas fa-lightbulb"></i> مثال من الحياة الواقعية</h3>
+                            <p>الـ API مثل النادل في المطعم: أنت (العميل) تطلب وجبة، النادل (API) يأخذ طلبك للمطبخ (الخادم)، ثم يعود بالطعام (البيانات) إلى طاولتك.</p>
+                        </div>
+                    </div>
+
+                    <!-- ما هو JSON؟ -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">ما هو الـ JSON؟</h3>
+                        <p>
+                            JSON تعني <b>JavaScript Object Notation</b>، وهي تنسيق خفيف الوزن لتبادل البيانات، سهل القراءة والكتابة لكل من البشر والآلات.
+                        </p>
+                        
+                        <div class="json-example mt-4">
+                            <pre style="direction: ltr;">
+{
+  <span class="json-key">"name"</span>: <span class="json-string">"أحمد محمد"</span>,
+  <span class="json-key">"age"</span>: <span class="json-value">28</span>,
+  <span class="json-key">"isStudent"</span>: <span class="json-value">false</span>,
+  <span class="json-key">"courses"</span>: [
+    <span class="json-string">"JavaScript"</span>,
+    <span class="json-string">"React"</span>,
+    <span class="json-string">"Node.js"</span>
+  ],
+  <span class="json-key">"address"</span>: {
+    <span class="json-key">"city"</span>: <span class="json-string">"الرياض"</span>,
+    <span class="json-key">"country"</span>: <span class="json-string">"السعودية"</span>
+  }
+}</pre>
+                        </div>
+                        
+                        <div class="tip mt-4">
+                            <h3 class="tip-title"><i class="fas fa-exclamation-circle"></i> أهمية JSON</h3>
+                            <p>JSON هو التنسيق الأكثر شيوعًا لتبادل البيانات بين الخادم والعميل في تطبيقات الويب الحديثة.</p>
+                        </div>
+                    </div>
+
+                    <!-- Fetch API مع .then و .catch -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">استخدام Fetch مع .then و .catch</h3>
+                        <p>
+                            دالة <code>fetch</code> هي الطريقة الحديثة لجلب الموارد من الشبكة في JavaScript.
+                        </p>
+                        
+                        <div class="example-containe">
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-3">الكود البرمجي</h4>
+                                <div class="code-block">
+                                    // جلب بيانات مستخدم من API<br>
+                                    fetch('https://jsonplaceholder.typicode.com/users/1')<br>
+                                      .then(response => {<br>
+                                        &nbsp;&nbsp;// تحقق من نجاح الطلب<br>
+                                        &nbsp;&nbsp;if (!response.ok) {<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;throw new Error('فشل في جلب البيانات');<br>
+                                        &nbsp;&nbsp;}<br>
+                                        &nbsp;&nbsp;return response.json();<br>
+                                      })<br>
+                                      .then(data => {<br>
+                                        &nbsp;&nbsp;// التعامل مع البيانات المستلمة<br>
+                                        &nbsp;&nbsp;console.log(data);<br>
+                                      })<br>
+                                      .catch(error => {<br>
+                                        &nbsp;&nbsp;// التعامل مع الأخطاء<br>
+                                        &nbsp;&nbsp;console.error('حدث خطأ:', error);<br>
+                                        &nbsp;&nbsp;document.getElementById('thenResult').innerHTML = `<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="text-red-500"&gt;${error.message}&lt;/div&gt;`;<br>
+                                      });
+                                </div>
+                                <button class="interactive-btn mt-4" id="fetchThenBtn">تجربة Fetch مع .then</button>
+                            </div>
+                            
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-3">النتيجة</h4>
+                                <div class="result-box" id="thenResult">
+                                    سيتم عرض البيانات هنا بعد النقر على الزر
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fetch مع async/await و try/catch -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">استخدام Fetch مع async/await و try/catch</h3>
+                        <p>
+                            <code>async/await</code> يسمح بكتابة كود غير متزامن بطريقة تشبه الكود المتزامن، مما يجعله أسهل للقراءة والفهم.
+                        </p>
+                        
+                        <div class="example-containe">
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-3">الكود البرمجي</h4>
+                                <div class="code-block">
+                                    async function fetchUserData() {<br>
+                                    &nbsp;&nbsp;try {<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;// انتظار استجابة الطلب<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;const response = await fetch(<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'https://jsonplaceholder.typicode.com/users/2'<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;);<br><br>
+                                    
+                                    &nbsp;&nbsp;&nbsp;&nbsp;// تحقق من نجاح الطلب<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;if (!response.ok) {<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;throw new Error('فشل في جلب البيانات');<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
+                                    
+                                    &nbsp;&nbsp;&nbsp;&nbsp;// انتظار تحويل الاستجابة إلى JSON<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;const data = await response.json();<br><br>
+                                    
+                                    &nbsp;&nbsp;&nbsp;&nbsp;// التعامل مع البيانات المستلمة<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;console.log(data);<br>
+                                    &nbsp;&nbsp;} catch (error) {<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;// التعامل مع الأخطاء<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;console.error('حدث خطأ:', error);<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('asyncResult').innerHTML = `<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;div class="text-red-500"&gt;${error.message}&lt;/div&gt;`;<br>
+                                    &nbsp;&nbsp;}<br>
+                                    }
+                                </div>
+                                <button class="interactive-btn mt-4" id="fetchAsyncBtn">تجربة Fetch مع async/await</button>
+                            </div>
+                            
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-3">النتيجة</h4>
+                                <div class="result-box" id="asyncResult">
+                                    سيتم عرض البيانات هنا بعد النقر على الزر
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شرح try/catch -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">فهم try/catch في JavaScript</h3>
+                        <p>
+                            <code>try/catch</code> هي آلية لمعالجة الأخطاء (error handling) في JavaScript تسمح لك بتجربة تنفيذ كود واكتشاف الأخطاء التي قد تحدث.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-1 gap-6 mt-4">
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-2">هيكل try/catch</h4>
+                                <div class="code-block">
+                                    try {<br>
+                                    &nbsp;&nbsp;// الكود الذي قد يسبب خطأ<br>
+                                    &nbsp;&nbsp;// إذا حدث خطأ هنا، يتم الانتقال إلى catch<br>
+                                    } catch (error) {<br>
+                                    &nbsp;&nbsp;// التعامل مع الخطأ<br>
+                                    &nbsp;&nbsp;console.error(error.message);<br>
+                                    } finally {<br>
+                                    &nbsp;&nbsp;// يتم تنفيذ هذا الكود دائمًا<br>
+                                    &nbsp;&nbsp;// سواء حدث خطأ أم لا<br>
+                                    }
+                                </div>
+                            </div>
+                            
+                            <div class="example-box">
+                                <h4 class="font-semibold mb-2">لماذا نستخدم try/catch؟</h4>
+                                <ul class="property-list">
+                                    <li>منع توقف البرنامج عند حدوث خطأ</li>
+                                    <li>تقديم رسائل خطأ واضحة للمستخدم</li>
+                                    <li>تسجيل الأخطاء للتحليل لاحقًا</li>
+                                    <li>تنفيذ إجراءات بديلة عند الفشل</li>
+                                    <li>الحفاظ على تجربة مستخدم سلسة</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-semibold mb-2">مثال عملي: القسمة على صفر</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+                                <div class="example-box">
+                                    <h5 class="font-semibold mb-2 text-red-500">❌ بدون try/catch</h5>
+                                    <div class="code-block">
+                                        function divide(a, b) {<br>
+                                        &nbsp;&nbsp;if (b === 0) {<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;throw new Error("لا يمكن القسمة على صفر!");<br>
+                                        &nbsp;&nbsp;}<br>
+                                        &nbsp;&nbsp;return a / b;<br>
+                                        }<br><br>
+                                        
+                                        const result = divide(10, 0);<br>
+                                        console.log("النتيجة:", result);<br>
+                                        // ❌ سيتوقف البرنامج بخطأ
+                                    </div>
+                                </div>
+                                
+                                <div class="example-box">
+                                    <h5 class="font-semibold mb-2 text-green-500">✅ مع try/catch</h5>
+                                    <div class="code-block">
+                                        function divide(a, b) {<br>
+                                        &nbsp;&nbsp;if (b === 0) {<br>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;throw new Error("لا يمكن القسمة على صفر!");<br>
+                                        &nbsp;&nbsp;}<br>
+                                        &nbsp;&nbsp;return a / b;<br>
+                                        }<br><br>
+                                        
+                                        try {<br>
+                                        &nbsp;&nbsp;const result = divide(10, 0);<br>
+                                        &nbsp;&nbsp;console.log("النتيجة:", result);<br>
+                                        } catch (error) {<br>
+                                        &nbsp;&nbsp;console.error("حدث خطأ:", error.message);<br>
+                                        &nbsp;&nbsp;// ✅ الكود يستمر بأمان<br>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+       </div>
+        
+<!-- Slide 7: API و Fetch -->
+
+
+
+
+
+
+        <!-- Slide 8: الموديولات
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-puzzle-piece"></i> الموديولات (Modules) في JavaScript
+                    </h2>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">ما هي الموديولات ولماذا نحتاجها؟</h3>
+                        <p>الموديولات تسمح بتقسيم الكود إلى ملفات منفصلة، مما يجعل التطبيق أكثر تنظيماً، سهولة في الصيانة، وإعادة الاستخدام.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">بدون موديولات</h4>
+                                <div class="code-block">
+                                    // ملف واحد كبير يحتوي على كل الكود<br>
+                                    // يصبح معقداً مع نمو التطبيق<br>
+                                    function func1() { ... }<br>
+                                    function func2() { ... }<br>
+                                    // ... آلاف الأسطر من الكود
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">مع موديولات</h4>
+                                <div class="code-block">
+                                    // module1.js<br>
+                                    export function func1() { ... }<br><br>
+                                    
+                                    // module2.js<br>
+                                    export function func2() { ... }<br><br>
+                                    
+                                    // main.js<br>
+                                    import { func1 } from './module1.js';<br>
+                                    import { func2 } from './module2.js';
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">التصدير (Export)</h4>
+                            <div class="code-block">
+                                // تصدير دالة<br>
+                                export function sayHello(name) {<br>
+                                &nbsp;&nbsp;return `مرحباً ${name}!`;<br>
+                                }<br><br>
+                                
+                                // تصدير متغير<br>
+                                export const apiUrl = 'https://api.example.com';<br><br>
+                                
+                                // تصدير افتراضي (واحد فقط لكل موديول)<br>
+                                export default class User {<br>
+                                &nbsp;&nbsp;constructor(name) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;<br>
+                                &nbsp;&nbsp;}<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">الاستيراد (Import)</h4>
+                            <div class="code-block">
+                                // استيراد تصديرات مسماة<br>
+                                import { sayHello, apiUrl } from './utils.js';<br><br>
+                                
+                                // استيراد باسم مختلف<br>
+                                import { sayHello as greet } from './utils.js';<br><br>
+                                
+                                // استيراد كل التصديرات المسماة في كائن<br>
+                                import * as utils from './utils.js';<br><br>
+                                
+                                // استيراد التصدير الافتراضي<br>
+                                import User from './User.js';
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="note mt-6">
+                        <h3 class="note-title"><i class="fas fa-lightbulb"></i> أفضل ممارسات الموديولات</h3>
+                        <ul class="property-list">
+                            <li>قسم التطبيق إلى موديولات صغيرة ومركزة</li>
+                            <li>استخدم التصدير الافتراضي فقط عند وجود كيان رئيسي واحد</li>
+                            <li>تجنب الموديولات ذات المسؤوليات المتعددة</li>
+                            <li>استخدم تسميات واضحة ووصفية للوظائف والمتغيرات</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div> -->
+
+   
+     <!-- Slide 6: async/await -->
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-bolt"></i> async / await
+                    </h2>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">طريقة أنيقة للتعامل مع الوعود</h3>
+                        <p>تتيح كتابة كود غير متزامن بطريقة تشبه الكود المتزامن</p>
+                        
+                        <div class="code-block mt-4">
+                            async function fetchData() {<br>
+                            &nbsp;&nbsp;console.log("قبل");<br>
+                            &nbsp;&nbsp;const data = await getData();<br>
+                            &nbsp;&nbsp;console.log("بعد", data);<br>
+                            }
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">استخدام async</h4>
+                            <p>الدالة يجب أن تعلن بأنها async</p>
+                            <div class="code-block">
+                                async function getUser() {<br>
+                                &nbsp;&nbsp;// الكود هنا<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">استخدام await</h4>
+                            <p>يوقف التنفيذ حتى يكتمل الوعد</p>
+                            <div class="code-block">
+                                const data = await fetch('https://api.example.com/data');
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <!-- 🆕 Slide Section: مشكلة متغير فارغ بسبب setTimeout -->
+<div class="example-box bg-yellow-50 p-4 rounded-xl shadow-inner mb-6">
+  <h4 class="font-semibold mb-2 text-yellow-800">مثال مبسط لفهم async / await</h4>
+  <p class="mb-2">نقارن بين كود يعيد قيمة بعد وقت بدون و مع async/await.</p>
+
+  <!-- ❌ المشكلة -->
+  <div class="mb-4">
+    <h5 class="font-semibold text-sm text-red-600 mb-1">❌ بدون async/await (المشكلة)</h5>
+    <!-- <pre class="bg-red-100 text-sm p-4 rounded-md overflow-auto">
+<code> -->
+
+    <div class="code-block"><pre>
+        <code>
+            function getName() {
+              let name;
+              setTimeout(() => {
+                name = "أحمد";
+              }, 2000);
+              return name;
+            }
+            
+            const result = getName();
+            console.log("الاسم هو:", result); // ❌ undefined
+        </code>
+    </pre>
+    </div>
+<!-- </code> -->
+    <!-- </pre> -->
+  </div>
+
+  <!-- ✅ الحل -->
+  <div>
+    <h5 class="font-semibold text-sm text-green-600 mb-1">✅ باستخدام async/await (الحل)</h5>
+    <!-- <pre class="bg-green-100 text-sm p-4 rounded-md overflow-auto">
+<code> -->
+    <div class="code-block"><pre>
+        <code> function getName() {
+              return new Promise((resolve) => {
+                setTimeout(() => {
+                  resolve("أحمد");
+                }, 2000);
+              });
+            }
+            
+            async function showName() {
+              const result = await getName();
+              console.log("الاسم هو:", result); // ✅ أحمد
+            }
+            
+            showName();
+        </code>
+    </pre>
+    </div>
+<!-- </code>
+    </pre> -->
+  </div>
+</div>
+<div class="example-box mt-6">
+  <h4 class="font-semibold mb-2">مثال عملي: القسمة على صفر باستخدام try/catch</h4>
+  <p class="mb-2">نوضح هنا كيف أن try/catch يمنع توقف الكود عند حدوث خطأ مثل القسمة على صفر.</p>
+
+  <!-- ❌ بدون try/catch -->
+  <div class="mb-4">
+    <h5 class="font-semibold text-sm text-red-600 mb-1">❌ بدون try/catch</h5>
+<div class="code-block">
+        <pre >
+<code>
+function divide(a, b) {
+  if (b === 0) {
+    throw new Error("لا يمكن القسمة على صفر!");
+  }
+  return a / b;
+}
+
+const result = divide(10, 0);
+console.log("النتيجة:", result); // ❌ سيتوقف البرنامج بخطأ
+</code>
+    </pre>
+</div>
+  </div>
+
+  <!-- ✅ مع try/catch -->
+  <div>
+    <h5 class="font-semibold text-sm text-green-600 mb-1">✅ باستخدام try/catch</h5>
+
+    <div class="code-block">
+
+        <pre >
+    <code>
+    function divide(a, b) {
+      if (b === 0) {
+        throw new Error("لا يمكن القسمة على صفر!");
+      }
+      return a / b;
+    }
+    
+    try {
+      const result = divide(10, 0);
+      console.log("النتيجة:", result);
+    } catch (error) {
+      console.error("حدث خطأ:", error.message); // ✅ الكود يستمر بأمان
+    }
+    </code>
+        </pre>
+    </div>
+  </div>
+</div>
+
+                    
+                    <div class="comparison-table-container mt-6">
+                        <h4 class="font-semibold mb-4 text-center">مقارنة بين الطرق</h4>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>الطريقة</th>
+                                    <th>المزايا</th>
+                                    <th>العيوب</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Callbacks</td>
+                                    <td>بسيطة للمهام الصغيرة</td>
+                                    <td>Callback Hell مع المهام المعقدة</td>
+                                </tr>
+                                <tr>
+                                    <td>Promises</td>
+                                    <td>سهولة تسلسل المهام</td>
+                                    <td>صعوبة قراءة الكود المتسلسل</td>
+                                </tr>
+                                <tr>
+                                    <td>async/await</td>
+                                    <td>كود أنظف وأسهل قراءة</td>
+                                    <td>يجب استخدامها داخل async function</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+
+
+
+        <!-- Slide 8: الموديولات
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-puzzle-piece"></i> الموديولات (Modules) في JavaScript
+                    </h2>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">ما هي الموديولات ولماذا نحتاجها؟</h3>
+                        <p>الموديولات تسمح بتقسيم الكود إلى ملفات منفصلة، مما يجعل التطبيق أكثر تنظيماً، سهولة في الصيانة، وإعادة الاستخدام.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                            <div>
+                                <h4 class="font-semibold mb-2">بدون موديولات</h4>
+                                <div class="code-block">
+                                    // ملف واحد كبير يحتوي على كل الكود<br>
+                                    // يصبح معقداً مع نمو التطبيق<br>
+                                    function func1() { ... }<br>
+                                    function func2() { ... }<br>
+                                    // ... آلاف الأسطر من الكود
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">مع موديولات</h4>
+                                <div class="code-block">
+                                    // module1.js<br>
+                                    export function func1() { ... }<br><br>
+                                    
+                                    // module2.js<br>
+                                    export function func2() { ... }<br><br>
+                                    
+                                    // main.js<br>
+                                    import { func1 } from './module1.js';<br>
+                                    import { func2 } from './module2.js';
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">التصدير (Export)</h4>
+                            <div class="code-block">
+                                // تصدير دالة<br>
+                                export function sayHello(name) {<br>
+                                &nbsp;&nbsp;return `مرحباً ${name}!`;<br>
+                                }<br><br>
+                                
+                                // تصدير متغير<br>
+                                export const apiUrl = 'https://api.example.com';<br><br>
+                                
+                                // تصدير افتراضي (واحد فقط لكل موديول)<br>
+                                export default class User {<br>
+                                &nbsp;&nbsp;constructor(name) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;this.name = name;<br>
+                                &nbsp;&nbsp;}<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="example-box">
+                            <h4 class="font-semibold mb-2">الاستيراد (Import)</h4>
+                            <div class="code-block">
+                                // استيراد تصديرات مسماة<br>
+                                import { sayHello, apiUrl } from './utils.js';<br><br>
+                                
+                                // استيراد باسم مختلف<br>
+                                import { sayHello as greet } from './utils.js';<br><br>
+                                
+                                // استيراد كل التصديرات المسماة في كائن<br>
+                                import * as utils from './utils.js';<br><br>
+                                
+                                // استيراد التصدير الافتراضي<br>
+                                import User from './User.js';
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="note mt-6">
+                        <h3 class="note-title"><i class="fas fa-lightbulb"></i> أفضل ممارسات الموديولات</h3>
+                        <ul class="property-list">
+                            <li>قسم التطبيق إلى موديولات صغيرة ومركزة</li>
+                            <li>استخدم التصدير الافتراضي فقط عند وجود كيان رئيسي واحد</li>
+                            <li>تجنب الموديولات ذات المسؤوليات المتعددة</li>
+                            <li>استخدم تسميات واضحة ووصفية للوظائف والمتغيرات</li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div> -->
+
+        <!-- Slide 9: المشروع التطبيقي -->
+        <div class="slide">
+            <main class="max-w-4xl mx-auto py-8 px-4">
+                <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+                        <i class="fas fa-project-diagram"></i> المشروع التطبيقي الشامل
+                    </h2>
+
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold mb-4">تطبيق عرض المستخدمين</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">HTML</h4>
+                                <div class="code-block">
+                                    &lt;button onclick="loadUsers()"&gt;<br>
+                                    &nbsp;&nbsp;تحميل المستخدمين<br>
+                                    &lt;/button&gt;<br>
+                                    &lt;div id="output"&gt;&lt;/div&gt;
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold mb-2">JavaScript</h4>
+                                <div class="code-block">
+                                    function loadUsers() {<br>
+                                    &nbsp;&nbsp;fetch("https://jsonplaceholder.typicode.com/users")<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;.then(response => response.json())<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;.then(users => {<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;let container = document.getElementById("output");<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;container.innerHTML = "";<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;users.forEach(user => {<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;container.innerHTML += `&lt;p&gt;${user.name} (${user.email})&lt;/p&gt;`;<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;});<br>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button class="interactive-btn" onclick="loadUsers()">تجربة التطبيق</button>
+                        <div id="projectOutput" class="mt-4 p-4 bg-gray-800 rounded-lg min-h-[200px] text-right"></div>
+                    </div>
+                    
+                    <div class="note mt-6">
+                        <h3 class="note-title"><i class="fas fa-lightbulb"></i> تلخيص المفاهيم</h3>
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>الموضوع</th>
+                                    <th>الأدوات/الدوال</th>
+                                    <th>ملاحظات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>متزامنة</td>
+                                    <td>سطر سطر</td>
+                                    <td>انتظار التنفيذ</td>
+                                </tr>
+                                <tr>
+                                    <td>غير متزامنة</td>
+                                    <td>setTimeout, setInterval</td>
+                                    <td>تنفيذ في الخلفية</td>
+                                </tr>
+                                <tr>
+                                    <td>Callback</td>
+                                    <td>دالة تمرر كوسيط</td>
+                                    <td>مشاكل التداخل (Callback Hell)</td>
+                                </tr>
+                                <tr>
+                                    <td>Promise</td>
+                                    <td>then, catch</td>
+                                    <td>حالات Pending, Fulfilled, Rejected</td>
+                                </tr>
+                                <tr>
+                                    <td>async/await</td>
+                                    <td>await</td>
+                                    <td>كود أنظف يشبه المتزامن</td>
+                                </tr>
+                                <tr>
+                                    <td>API</td>
+                                    <td>fetch</td>
+                                    <td>طلب بيانات من سيرفر</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+
+    
+        <!-- Slide 10: التطبيق العملي - دمج API -->
+<div class="slide">
+  <main class="max-w-4xl mx-auto py-8 px-4">
+    <div class="bg-bg-card rounded-2xl p-6 shadow-xl">
+      <h2 class="text-2xl font-bold text-primary-teal mb-6 border-b border-gray-700 pb-3">
+        <i class="fas fa-cogs"></i> التطبيق العملي - ربط صفحة المنتجات بـ API
+      </h2>
+
+      <div class="mb-6">
+        <p class="text-lg leading-relaxed">
+          في مشروعك الحالي يوجد صفحة <strong>Product Page</strong> تعرض منتجات بشكل static. المطلوب منك الآن استبدال هذه البيانات بـ
+          بيانات حقيقية من API خارجي باستخدام <code>fetch</code> وPromises.
+        </p>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold mb-4">المطلوب الأساسي:</h3>
+        <ul class="list-disc text-lg leading-relaxed ml-5">
+          <li>ابحث عن API مجاني لعرض منتجات (مثلاً: <a href="https://fakestoreapi.com" target="_blank" class="text-blue-400 underline">https://fakestoreapi.com</a>).</li>
+          <li>استخدم <code>fetch</code> للحصول على بيانات المنتجات.</li>
+          <li>نفذ <code>.then</code> للتعامل مع البيانات المسترجعة.</li>
+          <li>اعرض المنتجات داخل الصفحة باستخدام <code>forEach</code> أو <code>map</code>.</li>
+          <li>صمّم شكل بسيط لعرض (اسم المنتج - الصورة - السعر).</li>
+        </ul>
+      </div>
+
+      <hr>
+      <div style="width: 100%;height: 3px ;;">
+
+      </div>
+
+    <!-- <div class="mb-8 mt-4">
+  <h3 class="text-xl font-semibold mb-4">تاسك 2
+     مشكلة البيانات غير المتزامنة</h3>
+  <p class="text-lg leading-relaxed">
+    عند تشغيل الكود التالي، يتم طباعة <code>undefined</code> أو <code>[]</code> بدل البيانات الفعلية للمستخدمين.
+    <br>
+    حاول أن تكتشف السبب، ثم عدّل الكود بحيث يتم جلب البيانات بشكل صحيح وعرضها في الوقت المناسب.
+  </p>
+
+  <div class="code-block mt-4">
+    function getUsers() {<br>
+    &nbsp;&nbsp;fetch("https://jsonplaceholder.typicode.com/users")<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;.then(response =&gt; response.json());<br>
+    }<br><br>
+
+    const users = getUsers();<br>
+    console.log("المستخدمون:", users); // ❌ undefined أو Promise {...}
+  </div>
+
+  <p class="mt-4 bg-red-100 text-red-800 p-4 rounded-lg">
+    ❗ المشكلة: يتم تنفيذ <code>console.log</code> قبل انتهاء <code>fetch</code> من جلب البيانات.
+  </p>
+
+  <p class="mt-6  text-green-800 p-4 rounded-lg">
+    ✅ المطلوب:
+    <ul class="list-disc pr-6 mt-2 space-y-1">
+      <li>اكتشف لماذا الكود لا يعمل كما هو متوقع.</li>
+      <li>أعد كتابة الكود باستخدام <code>.then</code> أو <code>async/await</code> حتى يتم طباعة البيانات بعد اكتمال الجلب.</li>
+    </ul>
+  </p>
+</div> -->
+
+
+      <div class="mt-8 text-center">
+        <button class="interactive-btn" onclick="alert('ابدأ التحدي!')">ابدأ التطبيق الآن</button>
+      </div>
+
+      <div class="note mt-6">
+        <h3 class="note-title"><i class="fas fa-lightbulb"></i> تذكير بالمفاهيم</h3>
+        <ul class="list-disc text-lg leading-relaxed ml-5">
+          <li>كل عملية <strong>fetch</strong> تعتبر غير متزامنة.</li>
+          <li>دالة <strong>fetch</strong> تعيد Promise.</li>
+          <li>تقدر تتعامل مع البيانات باستخدام <code>.then</code> و <code>.catch</code> أو <code>async/await</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+    </div>
+
+    <div class="slide-nav">
+        <button class="nav-btn" id="prev-btn">→</button>
+        <button class="nav-btn" id="next-btn">←</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progressBar = document.getElementById('progress-bar');
+            const slideCounter = document.getElementById('slide-counter');
+            const themeToggle = document.getElementById('theme-toggle');
+            let currentSlide = 0;
+
+            // Initialize first slide
+            updateSlideCounter();
+            updateProgressBar();
+
+            // Navigation functions
+            function goToSlide(index) {
+                if (index < 0 || index >= slides.length) return;
+
+                slides[currentSlide].classList.remove('active');
+                slides[index].classList.add('active');
+
+                currentSlide = index;
+
+                updateSlideCounter();
+                updateProgressBar();
+            }
+
+            function nextSlide() {
+                if (currentSlide < slides.length - 1) {
+                    goToSlide(currentSlide + 1);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    goToSlide(currentSlide - 1);
+                }
+            }
+
+            function updateSlideCounter() {
+                slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            function updateProgressBar() {
+                const progress = ((currentSlide + 1) / slides.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            // Theme toggle
+            function toggleTheme() {
+                document.body.classList.toggle('light-mode');
+                const isDarkMode = !document.body.classList.contains('light-mode');
+                themeToggle.textContent = isDarkMode ? '🌙' : '☀️';
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            });
+
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                themeToggle.textContent = '☀️';
+            }
+
+            // Event listeners
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            themeToggle.addEventListener('click', toggleTheme);
+
+            // SetTimeout/SetInterval Demo
+            const setTimeoutBtn = document.getElementById('setTimeoutBtn');
+            const setIntervalBtn = document.getElementById('setIntervalBtn');
+            const clearIntervalBtn = document.getElementById('clearIntervalBtn');
+            let intervalId;
+            
+            if (setTimeoutBtn) {
+                setTimeoutBtn.addEventListener('click', () => {
+                    setTimeout(() => {
+                        alert('تم تنفيذ setTimeout بعد 3 ثواني!');
+                    }, 3000);
+                });
+            }
+            
+            if (setIntervalBtn) {
+                setIntervalBtn.addEventListener('click', () => {
+                    let counter = 0;
+                    intervalId = setInterval(() => {
+                        console.log(`تنفيذ setInterval #${++counter}`);
+                        if (counter === 5) clearInterval(intervalId);
+                    }, 1000);
+                });
+            }
+            
+            if (clearIntervalBtn) {
+                clearIntervalBtn.addEventListener('click', () => {
+                    if (intervalId) {
+                        clearInterval(intervalId);
+                        alert('تم إيقاف setInterval');
+                    }
+                });
+            }
+            
+            // API Demo
+            const fetchUsersBtn = document.getElementById('fetchThenBtn');
+            if (fetchUsersBtn) {
+                fetchUsersBtn.addEventListener('click', async () => {
+                    const outputEl = document.getElementById('apiOutput');
+                    outputEl.innerHTML = 'جاري جلب بيانات المستخدمين...';
+                    
+                    try {
+                        const response = await fetch('https://jsonplaceholder.typicode.com/users');
+                        const users = await response.json();
+                        
+                        let output = '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">';
+                        users.slice(0, 4).forEach(user => {
+                            output += `
+                                <div class="bg-gray-700 p-4 rounded-lg">
+                                    <h4 class="font-bold">${user.name}</h4>
+                                    <p>${user.email}</p>
+                                    <p class="text-sm text-gray-400">${user.company.name}</p>
+                                </div>
+                            `;
+                        });
+                        output += '</div>';
+                        
+                        outputEl.innerHTML = output;
+                    } catch (error) {
+                        outputEl.innerHTML = `حدث خطأ: ${error.message}`;
+                    }
+                });
+            }
+            
+            // Project Demo
+            window.loadUsers = function() {
+                const outputEl = document.getElementById('projectOutput');
+                outputEl.innerHTML = 'جاري تحميل المستخدمين...';
+                
+                fetch('https://jsonplaceholder.typicode.com/users')
+                    .then(response => response.json())
+                    .then(users => {
+                        let output = '';
+                        users.forEach(user => {
+                            output += `<p class="p-3 border-b border-gray-700">${user.name} <span class="text-primary-teal">(${user.email})</span></p>`;
+                        });
+                        outputEl.innerHTML = output;
+                    })
+                    .catch(error => {
+                        outputEl.innerHTML = `حدث خطأ: ${error.message}`;
+                    });
+            }
+
+             document.getElementById("fetchThenBtn").addEventListener("click", function () {
+        const output = document.getElementById("apiOutput");
+        output.innerHTML = "جاري جلب البيانات...";
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(res => {
+                if (!res.ok) throw new Error("فشل في الاتصال بالخادم");
+                return res.json();
+            })
+            .then(users => {
+                output.innerHTML = users.map(user => `👤 ${user.name} - ${user.email}`).join("<br>");
+            })
+            .catch(err => {
+                output.innerHTML = "❌ حدث خطأ: " + err.message;
+            });
+    });
+
+    function displayUserData(user, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `
+                <div class="user-card">
+                    <h3 class="text-lg font-bold text-primary-teal">${user.name}</h3>
+                    <p><span class="font-bold">اسم المستخدم:</span> ${user.username}</p>
+                    <p><span class="font-bold">البريد الإلكتروني:</span> ${user.email}</p>
+                    <p><span class="font-bold">الهاتف:</span> ${user.phone}</p>
+                    <p><span class="font-bold">الموقع:</span> ${user.website}</p>
+                    <p><span class="font-bold">الشركة:</span> ${user.company.name}</p>
+                    <p><span class="font-bold">العنوان:</span> ${user.address.street}, ${user.address.city}</p>
+                </div>
+            `;
+        }
+
+       
+            // إضافة الأحداث للأزرار الجديدة
+            document.getElementById('fetchThenBtn').addEventListener('click', () => {
+                fetch('https://jsonplaceholder.typicode.com/users/1')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('فشل في جلب البيانات');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        displayUserData(data, 'thenResult');
+                    })
+                    .catch(error => {
+                        document.getElementById('thenResult').innerHTML = `
+                            <div class="text-red-500 font-bold">حدث خطأ!</div>
+                            <div>${error.message}</div>
+                        `;
+                    });
+            });
+
+            document.getElementById('fetchAsyncBtn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('https://jsonplaceholder.typicode.com/users/2');
+                    
+                    if (!response.ok) {
+                        throw new Error('فشل في جلب البيانات');
+                    }
+                    
+                    const data = await response.json();
+                    displayUserData(data, 'asyncResult');
+                } catch (error) {
+                    document.getElementById('asyncResult').innerHTML = `
+                        <div class="text-red-500 font-bold">حدث خطأ!</div>
+                        <div>${error.message}</div>
+                    `;
+                }
+            });
+
+            // مثال try/catch تفاعلي
+            document.getElementById('divideExampleBtn')?.addEventListener('click', () => {
+                try {
+                    const result = divide(10, 0);
+                    document.getElementById('divideResult').textContent = `النتيجة: ${result}`;
+                } catch (error) {
+                    document.getElementById('divideResult').innerHTML = `
+                        <div class="text-red-500">${error.message}</div>
+                        <div class="text-sm mt-2">تم معالجة الخطأ دون توقف البرنامج</div>
+                    `;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
